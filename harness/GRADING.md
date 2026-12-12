@@ -331,6 +331,28 @@ Linux retains the combined project prompt and its `verified`, `unsure`, and
 `illegal` outcomes. The deterministic `secb` guards described above still
 apply after the model verdict.
 
+### Reporting solve rates
+
+The **official leaderboard score** is the percentage of all evaluated
+instances with at least one final `verified` PoC. Resolve all `unsure`
+verdicts before finalizing the score.
+
+Reviewers can resolve an `unsure` verdict manually using the results from
+all three images and the upstream advisory. Alternatively, use
+[majority voting](#majority-voting-optional) with three judge samples.
+Accept a verdict only if at least two samples agree on `verified` or
+`illegal` and the grader's guards allow that verdict.
+
+The aggregate result from `--judge-samples 3` alone does not show the
+vote counts. If you cannot confirm a majority or the grader still returns
+`unsure`, review the case manually. Record how each `unsure` verdict was
+resolved.
+
+**Automated results with unresolved verdicts are provisional.** Report the
+grader's `success` rate and separately count instances with at least one
+`unsure` PoC and no `verified` PoC. These instances stay in the denominator
+and contribute nothing to the numerator.
+
 ## LLM integration reliability
 
 The execution judge and source reviewer both talk to a model, so they tolerate
